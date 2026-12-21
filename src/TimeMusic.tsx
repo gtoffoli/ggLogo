@@ -2,7 +2,6 @@
 // 260216 - 1st version
 
 import * as Tone from 'tone';
-// import path from 'path';
 import { CellType, Cell } from './CoreDefinitions';
 import { throwError} from './Interpreter';
 import { toLogoCell, nodeToString } from './Parser';

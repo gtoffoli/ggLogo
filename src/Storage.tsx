@@ -5,6 +5,7 @@ import { CellType, Cell } from './CoreDefinitions';
 import { throwError} from './Interpreter';
 import { toLogoCell } from './Parser';
 import { DEVICES } from './Communication';
+import path from 'path'; // https://nodejs.org/api/path.html#pathparsepath
 
 export async function _SELECT_FOLDER(args: any[]): Promise<Cell> {
   const folder = await localService.selectFolder();
@@ -95,9 +96,14 @@ export interface ParsedPath {
  * Scompone una stringa di percorso Logo nel prefisso e nel nome file.
  * Esempio: '"~FILES/progetto.logo"' -> { prefix: '~FILES', fileName: 'progetto.logo' }
  */
+// https://stackoverflow.com/questions/423376/how-to-get-the-file-name-from-a-full-path-using-javascript
 export function parseLogoPath(rawPath: string): ParsedPath {
   // Rimuove eventuali virgolette tipiche della sintassi Logo (es. "~FILES/file)
   const cleanPath = rawPath.replace(/^"/, '');
+  const parsedPath = path.parse(cleanPath);
+  console.log('parsedPath', parsedPath);
+  // { "root": "", "dir": "music", "base": "inno.mp3", "ext": ".mp3", "name": "inno" }
+  //{ root: '/', dir: '/home/user/dir', base: 'file.txt', ext: '.txt', name: 'file' }
   const match = cleanPath.match(/^(~[A-Z]+)\/(.+)$/);
   if (!match) {
     // Se non viene specificato un prefisso, Terrapin Logo usa ~FILES di default
